@@ -81,3 +81,7 @@ create policy "Admins can update orders" on public.orders
   );
 
 -- Do not expose admin email records to public visitors.
+
+-- Allow a signed-in user to verify only their own admin email entry.
+create policy "Admins can verify own email" on public.admins
+  for select to authenticated using (lower(email) = lower(auth.jwt() ->> 'email'));
